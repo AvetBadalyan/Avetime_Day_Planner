@@ -1,0 +1,116 @@
+@import "./tokens.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+/*
+ * 62.5% of the browser default makes 1rem = 10px, so `2.4rem` reads as 24px at
+ * a glance. It is a percentage, not a fixed px, so it still scales with the
+ * reader's own font-size preference.
+ *
+ * The catch: any element that inherits no font-size would render at 10px. `body`
+ * below sets an explicit size, and `button, input, select` are given
+ * `font: inherit`, so every text-bearing element in the app is covered.
+ */
+html {
+  font-size: 62.5%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--color-canvas);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: var(--text-md);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/*
+ * The `hidden` attribute is only `display: none` in the UA stylesheet, so any
+ * author `display` rule overrides it and the element stays visible. This makes
+ * the attribute mean what it says.
+ */
+[hidden] {
+  display: none !important;
+}
+
+/* A single consistent focus treatment, only for keyboard users. */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius);
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+/*
+ * The surface every boxed panel sits on. A global utility rather than a
+ * component because it carries no behaviour, same reasoning as `.tabular`
+ * below. Module classes layer layout on top of it.
+ */
+/*
+ * Padding goes through a custom property so a module class on the same element
+ * can change it. Overriding `padding` directly would depend on which stylesheet
+ * the bundler happens to emit last; setting the variable never does.
+ */
+.card {
+  padding: var(--card-padding, var(--space-4));
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Numeric counters must not reflow as digits change. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Available to screen readers, invisible on screen. Used for form labels whose
+ * purpose is already obvious visually, and for live-region announcements.
+ */
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

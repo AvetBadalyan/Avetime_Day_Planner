@@ -1,0 +1,60 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.back {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: var(--space-1);
+  /* Comfortable tap target without looking like a button. */
+  min-block-size: 2.8rem;
+  padding-inline-end: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--color-text);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.title {
+  font-size: var(--text-lg);
+}
+
+.count {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+/* Layered over the global `.card`: rows supply their own padding and dividers. */
+.taskList {
+  --card-padding: 0;
+
+  margin: 0;
+  overflow: hidden;
+  list-style: none;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}

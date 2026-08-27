@@ -1,0 +1,110 @@
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  transition: background-color var(--transition);
+}
+
+.item:first-child {
+  border-top: none;
+}
+
+.item:hover {
+  background-color: var(--color-surface-hover);
+}
+
+.checkbox {
+  flex: 0 0 auto;
+  inline-size: 1.84rem;
+  block-size: 1.84rem;
+  accent-color: var(--color-accent);
+  cursor: pointer;
+}
+
+/*
+ * Touch devices get the full 24px WCAG 2.5.8 target. Keyed off the pointer
+ * type rather than viewport width: a small window on a desktop still has a
+ * precise cursor, and a large tablet still has fingers.
+ */
+@media (pointer: coarse) {
+  .checkbox {
+    inline-size: 2.4rem;
+    block-size: 2.4rem;
+  }
+}
+
+.title {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+.completed .title {
+  color: var(--color-text-subtle);
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
+
+.editInput {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  min-height: 3.2rem;
+  padding: 0 var(--space-2);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius);
+  font-size: var(--text-sm);
+}
+
+/*
+ * Quiet until interacted with, so a column of dropdowns does not compete with
+ * the task names for attention.
+ */
+.estimate {
+  flex: 0 0 auto;
+  padding: var(--space-1) var(--space-1);
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  color: var(--color-text-subtle);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.estimate:hover {
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.completed .estimate {
+  color: var(--color-text-subtle);
+}
+
+.actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: var(--space-1);
+}
+
+/*
+ * Row actions recede until hover on precise pointers. Touch devices have no
+ * hover state, so they always show; :focus-within keeps them Tab-reachable.
+ * --bp-sm guards against a narrow desktop window where the row is already tight.
+ */
+@media (hover: hover) and (min-width: 34rem) {
+  .actions {
+    opacity: 0;
+    transition: opacity var(--transition);
+  }
+
+  .item:hover .actions,
+  .item:focus-within .actions {
+    opacity: 1;
+  }
+}

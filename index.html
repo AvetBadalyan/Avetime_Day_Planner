@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Avetime — Day Planner</title>
+    <meta
+      name="description"
+      content="A day planner that knows how much fits. Type tasks in plain language and see when a day is overbooked. React, TypeScript and Redux Toolkit."
+    />
+    <script>
+      /*
+       * Resolve the theme before first paint so a dark-mode visitor never sees a
+       * flash of the light palette. Keep in sync with src/features/theme/useTheme.ts
+       * (STORAGE_KEY, isThemePreference, resolveTheme) — this script can't import
+       * that module directly since it has to run before any bundle loads.
+       */
+      (function () {
+        try {
+          var stored = localStorage.getItem("todo-list-with-date:theme");
+          var preference = stored === "light" || stored === "dark" || stored === "system" ? stored : "system";
+          var resolved =
+            preference === "system"
+              ? window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light"
+              : preference;
+          document.documentElement.dataset.theme = resolved;
+        } catch (error) {
+          /* Private-browsing modes can throw on localStorage; light is fine. */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

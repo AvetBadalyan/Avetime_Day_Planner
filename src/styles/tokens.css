@@ -1,0 +1,132 @@
+/*
+ * Breakpoints — mobile first. Every @media in this project is `min-width`, so
+ * the base rules are the small-screen layout and wider screens layer on top.
+ * Custom properties are not allowed in media conditions, so these values are
+ * repeated as literals at each use site and referenced back to this table.
+ *
+ *   --bp-sm   34rem / 544px   side-by-side form controls, horizontal day cards
+ *   --bp-md   48rem / 768px   reserved
+ *   --bp-lg   64rem / 1024px  reserved
+ *
+ * IMPORTANT: these breakpoint values are on a different rem scale from every
+ * other rem in this project. Inside a media condition, `rem` resolves against
+ * the *initial* root font size (16px) and deliberately ignores the 62.5% rule
+ * set on `html` — per the Media Queries spec, relative units there are immune
+ * to author styles. So `34rem` here is 544px, while `3.4rem` in a declaration
+ * is 34px. Everywhere else in this file, 1rem = 10px.
+ *
+ * That is the intended behaviour, not a bug: it means breakpoints track the
+ * reader's browser font-size setting without being skewed by our own base.
+ *
+ * Pointer-based rules use `(pointer: coarse)` rather than a width, because
+ * touch targets depend on the input device, not the size of the screen.
+ */
+
+/*
+ * Design tokens. Every component reads from these — no component hardcodes a
+ * colour, radius or spacing value.
+ *
+ * `data-theme` is written to <html> by the theme module (and by an inline
+ * script in index.html, before first paint) and is always the resolved value,
+ * `light` or `dark`. Keeping the resolution in JS means the dark palette is
+ * declared exactly once here instead of being duplicated for
+ * `prefers-color-scheme`.
+ */
+
+:root {
+  color-scheme: light;
+
+  --color-canvas: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-surface-sunken: #f1f3f5;
+  --color-surface-hover: #f7f8fa;
+
+  --color-border: #e4e7eb;
+  --color-border-strong: #cdd2d9;
+
+  --color-text: #15181c;
+  --color-text-muted: #5b646e;
+  --color-text-subtle: #8a929c;
+
+  --color-accent: #4f46e5;
+  --color-accent-hover: #4338ca;
+  --color-accent-fg: #ffffff;
+  --color-accent-soft: #eef1fe;
+
+  --color-danger: #d92d20;
+  --color-danger-hover: #b42318;
+  --color-danger-soft: #fef3f2;
+
+  --color-success: #067a55;
+
+  --shadow-sm: 0 1px 2px rgb(16 24 40 / 6%);
+  --shadow-md: 0 4px 12px -2px rgb(16 24 40 / 8%), 0 2px 4px -2px rgb(16 24 40 / 6%);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-canvas: #0a0c10;
+  --color-surface: #171a21;
+  --color-surface-sunken: #1e222a;
+  --color-surface-hover: #1f242d;
+
+  --color-border: #2c323d;
+  --color-border-strong: #3d4552;
+
+  --color-text: #e9ebee;
+  --color-text-muted: #9aa3ae;
+  --color-text-subtle: #6b7480;
+
+  --color-accent: #8b93f8;
+  --color-accent-hover: #a5abfb;
+  --color-accent-fg: #0b0d11;
+  --color-accent-soft: #1d2030;
+
+  --color-danger: #f27168;
+  --color-danger-hover: #f79289;
+  --color-danger-soft: #2a1618;
+
+  --color-success: #3bc99a;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
+  --shadow-md: 0 4px 12px -2px rgb(0 0 0 / 45%), 0 2px 4px -2px rgb(0 0 0 / 35%);
+}
+
+:root {
+  /*
+   * Spacing, on a 4px grid. Five steps, because that is how many the layout
+   * actually distinguishes — anything larger reads as the same amount of air.
+   */
+  --space-1: 0.4rem;
+  --space-2: 0.8rem;
+  --space-3: 1.2rem;
+  --space-4: 1.6rem;
+  --space-5: 2.4rem;
+
+  /*
+   * One corner radius for everything with a corner. A pill is a different
+   * decision rather than a bigger number, so it keeps its own token.
+   */
+  --radius: 8px;
+  --radius-full: 999px;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  /* Four type sizes: meta, default, body, heading. */
+  --text-xs: 1.2rem;
+  --text-sm: 1.4rem;
+  --text-md: 1.6rem;
+  --text-lg: 2.4rem;
+
+  --transition: 140ms cubic-bezier(0.4, 0, 0.2, 1);
+  --focus-ring: 0 0 0 2px var(--color-canvas), 0 0 0 4px var(--color-accent);
+  --layout-max: 70.4rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition: 0ms;
+  }
+}
