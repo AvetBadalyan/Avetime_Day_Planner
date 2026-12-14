@@ -1,8 +1,8 @@
 .actionLink {
   display: inline-flex;
   align-items: center;
-  /* Meets WCAG 2.5.8 minimum 24 px and the 44 px target from the audit. */
-  min-height: 4.4rem;
+  /* Above the WCAG 2.5.8 minimum of 24 px. */
+  min-height: 3.2rem;
   margin-block-start: var(--space-2);
   padding: 0 var(--space-4);
   background-color: var(--color-accent);
