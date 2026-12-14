@@ -45,6 +45,7 @@ export function DayPage() {
       <div className={styles.stack}>
         <BackLink />
         <EmptyState
+          as="h1"
           title="That is not a valid date"
           description={`“${date}” is not a calendar day in YYYY-MM-DD form. Pick a day from the list instead.`}
           action={<ActionLink to="/">Back to all days</ActionLink>}

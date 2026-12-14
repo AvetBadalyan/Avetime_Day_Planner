@@ -1,7 +1,7 @@
 .track {
   position: relative;
   display: flex;
-  block-size: 6px;
+  block-size: 0.6rem;
   inline-size: 100%;
   overflow: hidden;
   background-color: var(--color-surface-sunken);

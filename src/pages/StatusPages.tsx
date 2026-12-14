@@ -5,6 +5,7 @@ import { EmptyState } from "../components/EmptyState/EmptyState";
 export function NotFoundPage() {
   return (
     <EmptyState
+      as="h1"
       title="Page not found"
       description="That URL does not match anything in this app."
       action={<ActionLink to="/">Back to all days</ActionLink>}
@@ -30,6 +31,7 @@ export function RouteErrorPage() {
 
   return (
     <EmptyState
+      as="h1"
       title="Something went wrong"
       description={detail}
       action={

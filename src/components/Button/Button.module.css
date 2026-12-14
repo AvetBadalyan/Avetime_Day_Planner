@@ -18,7 +18,7 @@
 }
 
 .md {
-  min-height: 4rem;
+  min-height: 4.4rem;
   padding: 0 var(--space-4);
   font-size: var(--text-sm);
 }
@@ -37,11 +37,11 @@
 /* Icon-only controls are the smallest targets, so give them room on touch. */
 @media (pointer: coarse) {
   .sm {
-    min-height: 3.6rem;
+    min-height: 4.4rem;
   }
 
   .iconOnly.sm {
-    min-inline-size: 3.6rem;
+    min-inline-size: 4.4rem;
   }
 }
 

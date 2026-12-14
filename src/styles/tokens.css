@@ -108,8 +108,8 @@
    * One corner radius for everything with a corner. A pill is a different
    * decision rather than a bigger number, so it keeps its own token.
    */
-  --radius: 8px;
-  --radius-full: 999px;
+  --radius: 0.8rem;
+  --radius-full: 99.9rem;
 
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;

@@ -9,8 +9,8 @@
   align-self: flex-start;
   align-items: center;
   gap: var(--space-1);
-  /* Comfortable tap target without looking like a button. */
-  min-block-size: 2.8rem;
+  /* 44 px WCAG 2.5.8 touch target without looking like a button. */
+  min-block-size: 4.4rem;
   padding-inline-end: var(--space-2);
   color: var(--color-text-muted);
   font-size: var(--text-sm);

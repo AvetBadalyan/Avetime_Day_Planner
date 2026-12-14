@@ -3,5 +3,7 @@ dist
 .firebase
 *.local
 .DS_Store
+.env
+.env.*
 .env*.local
 npm-debug.log*

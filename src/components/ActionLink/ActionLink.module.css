@@ -1,13 +1,15 @@
 .actionLink {
   display: inline-flex;
   align-items: center;
-  min-height: 3.2rem;
+  /* Meets WCAG 2.5.8 minimum 24 px and the 44 px target from the audit. */
+  min-height: 4.4rem;
   margin-block-start: var(--space-2);
-  padding: 0 var(--space-3);
+  padding: 0 var(--space-4);
   background-color: var(--color-accent);
   border-radius: var(--radius);
   color: var(--color-accent-fg);
-  font-size: var(--text-xs);
+  /* Upgraded from --text-xs (12 px) to --text-sm (14 px) for readability as a primary CTA. */
+  font-size: var(--text-sm);
   font-weight: 500;
   text-decoration: none;
   transition: background-color var(--transition);
