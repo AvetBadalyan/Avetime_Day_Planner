@@ -20,7 +20,6 @@ import { isValidISODate } from "../utils/date";
 const STORAGE_KEY = "todo-list-with-date:v3";
 /** Written by versions before task estimates existed: a bare array of tasks. */
 const LEGACY_TASKS_KEY = "todo-list-with-date:v2";
-const WRITE_DEBOUNCE_MS = 300;
 
 interface PersistedState {
   todos: TodosState;
@@ -150,10 +149,8 @@ persistenceListener.startListening({
     allClearedForDate,
     dailyCapacityChanged,
   ),
-  async effect(_action, listenerApi) {
-    // Collapse bursts (typing, rapid toggles, dragging a slider) into one write.
-    listenerApi.cancelActiveListeners();
-    await listenerApi.delay(WRITE_DEBOUNCE_MS);
+  effect(_action, listenerApi) {
+    // Written immediately: a delayed write loses the task if the tab closes first.
 
     const { todos, settings } = listenerApi.getState() as PersistedState;
     const tasks = todos.ids

@@ -168,7 +168,7 @@ and would re-render subscribers forever.
 the draft text while editing, live in that row's component. Only the task domain
 and the capacity setting are in the store.
 
-**Persistence is a listener middleware, debounced**, writing to a versioned
+**Persistence is a listener middleware**, writing to a versioned
 storage key. Reads are validated field by field, because anything in
 `localStorage` is untrusted input — a stored capacity or estimate outside its
 valid range is clamped rather than trusted. `estimateMinutes` is treated as

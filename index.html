@@ -4,6 +4,13 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#f6f7f9" />
+    <link rel="canonical" href="https://avetime-day-planner.vercel.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Avetime — Day Planner" />
+    <meta property="og:description" content="Type tasks in plain language and see when a day is overbooked." />
+    <meta property="og:url" content="https://avetime-day-planner.vercel.app/" />
+    <meta name="twitter:card" content="summary" />
     <title>Avetime — Day Planner</title>
     <meta
       name="description"
@@ -27,6 +34,7 @@
                 : "light"
               : preference;
           document.documentElement.dataset.theme = resolved;
+          document.querySelector('meta[name="theme-color"]').content = resolved === "dark" ? "#0a0c10" : "#f6f7f9";
         } catch (error) {
           /* Private-browsing modes can throw on localStorage; light is fine. */
         }

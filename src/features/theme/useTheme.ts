@@ -40,7 +40,12 @@ export function useTheme() {
 
   useEffect(() => {
     const applyTheme = () => {
-      document.documentElement.dataset.theme = resolveTheme(preference);
+      const resolved = resolveTheme(preference);
+      document.documentElement.dataset.theme = resolved;
+      // Keep the browser UI colour (mobile address bar) in step with the theme.
+      document
+        .querySelector('meta[name="theme-color"]')
+        ?.setAttribute("content", resolved === "dark" ? "#0a0c10" : "#f6f7f9");
     };
     applyTheme();
 
